@@ -1,6 +1,5 @@
 package org.multicoder.mcpaintball.common.core;
 
-import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
