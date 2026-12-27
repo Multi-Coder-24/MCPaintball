@@ -11,4 +11,7 @@ public class MCPaintballItems {
 
     public static final DeferredItem<Item> PAINTBALL_PISTOL = ITEMS.registerItem("paintball_pistol",Item::new);
     public static final DeferredItem<Item> PAINTBALL_RIFLE = ITEMS.registerItem("paintball_rifle",Item::new);
+    public static final DeferredItem<Item> RED_PAINT_GRENADE = ITEMS.registerItem("red_paint_grenade",Item::new);
+    public static final DeferredItem<Item> GREEN_PAINT_GRENADE = ITEMS.registerItem("green_paint_grenade",Item::new);
+    public static final DeferredItem<Item> BLUE_PAINT_GRENADE = ITEMS.registerItem("blue_paint_grenade",Item::new);
 }

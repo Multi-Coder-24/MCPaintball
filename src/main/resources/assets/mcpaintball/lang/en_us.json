@@ -1,5 +1,8 @@
 {
   "Comment_1": "Items",
   "item.mcpaintball.paintball_pistol": "Paintball Pistol",
-  "item.mcpaintball.paintball_rifle": "Paintball Rifle"
+  "item.mcpaintball.paintball_rifle": "Paintball Rifle",
+  "item.mcpaintball.red_paint_grenade": "Red Paint Grenade",
+  "item.mcpaintball.green_paint_grenade": "Green Paint Grenade",
+  "item.mcpaintball.blue_paint_grenade": "Blue Paint Grenade"
 }
