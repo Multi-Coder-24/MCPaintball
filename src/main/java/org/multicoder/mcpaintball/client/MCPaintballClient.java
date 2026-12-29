@@ -8,6 +8,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import org.multicoder.mcpaintball.MCPaintball;
+import org.multicoder.mcpaintball.client.entity_renderers.BluePaintballEntityRender;
+import org.multicoder.mcpaintball.client.entity_renderers.GreenPaintballEntityRender;
+import org.multicoder.mcpaintball.client.entity_renderers.RedPaintballEntityRender;
 import org.multicoder.mcpaintball.common.core.MCPaintballEntities;
 import org.multicoder.mcpaintball.common.core.MCPaintballParticles;
 
@@ -19,6 +22,9 @@ public class MCPaintballClient {
         event.registerEntityRenderer(MCPaintballEntities.RED_PAINT_GRENADE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(MCPaintballEntities.GREEN_PAINT_GRENADE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(MCPaintballEntities.BLUE_PAINT_GRENADE.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(MCPaintballEntities.RED_PAINTBALL.get(), RedPaintballEntityRender::new);
+        event.registerEntityRenderer(MCPaintballEntities.GREEN_PAINTBALL.get(), GreenPaintballEntityRender::new);
+        event.registerEntityRenderer(MCPaintballEntities.BLUE_PAINTBALL.get(), BluePaintballEntityRender::new);
     }
 
     @SubscribeEvent

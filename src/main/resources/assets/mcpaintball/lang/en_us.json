@@ -16,5 +16,36 @@
   "item.mcpaintball.armor.blue_boots": "Blue Team Boots",
   "item.mcpaintball.armor.blue_leggings": "Blue Team Leggings",
   "item.mcpaintball.armor.blue_chestplate": "Blue Team Chestplate",
-  "item.mcpaintball.armor.blue_helmet": "Blue Team Helmet"
+  "item.mcpaintball.armor.blue_helmet": "Blue Team Helmet",
+
+  "Comment_2": "Entities",
+  "entity.mcpaintball.red_paint_grenade": "Red Paint Grenade",
+  "entity.mcpaintball.green_paint_grenade": "Green Paint Grenade",
+  "entity.mcpaintball.blue_paint_grenade": "Blue Paint Grenade",
+  "entity.mcpaintball.red_paintball": "Red Paintball",
+  "entity.mcpaintball.green_paintball": "Green Paintball",
+  "entity.mcpaintball.blue_paintball": "Blue Paintball",
+
+  "Comment_3": "Text Translations",
+  "text.mcpaintball.prefix": "mcpaintball",
+  "text.mcpaintball.game": "game",
+  "text.mcpaintball.match": "match",
+  "text.mcpaintball.start": "start",
+  "text.mcpaintball.stop": "stop",
+  "text.mcpaintball.team": "team",
+  "text.mcpaintball.kit": "kit",
+
+  "Comment_4": "Command Responses",
+  "command.mcpaintball.team_set": "You are now on %s team",
+  "command.mcpaintball.team": "You are on the %s team",
+  "command.mcpaintball.team_none": "You are not on a team",
+  "command.mcpaintball.game_start": "A Paintball Game Has Started, Choose Your Team",
+  "command.mcpaintball.game_stop": "The Paintball Game Has Ended",
+  "command.mcpaintball.match_start": "Round Started, Weapons Enabled",
+  "command.mcpaintball.match_stop": "Round Ended, Winning Team Will Be Announced Soon",
+  "command.mcpaintball.game_stop_error": "Cannot stop the game with a round being played!",
+  "command.mcpaintball.game_start_error": "Cannot start a new game with a round being played!",
+  "command.mcpaintball.match_stop_error": "Cannot stop a round when there is no game running!",
+  "command.mcpaintball.match_start_error": "Cannot start a round when there is no game running!"
+
 }
