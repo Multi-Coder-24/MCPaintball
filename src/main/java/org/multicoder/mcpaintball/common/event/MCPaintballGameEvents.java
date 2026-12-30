@@ -17,6 +17,8 @@ import org.multicoder.mcpaintball.common.core.MCPaintballAttachments;
 import org.multicoder.mcpaintball.common.core.MCPaintballItems;
 import org.multicoder.mcpaintball.common.data.MCPaintballSaveData;
 
+import java.util.Objects;
+
 @EventBusSubscriber(modid = MCPaintball.MODID)
 public class MCPaintballGameEvents {
     public static MCPaintballSaveData INSTANCE;
@@ -44,9 +46,8 @@ public class MCPaintballGameEvents {
     }
 
     @SubscribeEvent
-    @SuppressWarnings("all")
     public static void WorldStart(ServerStartedEvent event){
-        INSTANCE = event.getServer().overworld().getDataStorage().computeIfAbsent(MCPaintballSaveData.TYPE);
+        INSTANCE = Objects.requireNonNull(event.getServer().overworld()).getDataStorage().computeIfAbsent(MCPaintballSaveData.TYPE);
         INSTANCE.setDirty(true);
     }
 

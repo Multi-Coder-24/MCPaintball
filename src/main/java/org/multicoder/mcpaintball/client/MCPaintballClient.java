@@ -29,7 +29,6 @@ public class MCPaintballClient {
 
     @SubscribeEvent
     public static void ParticleRegistry(RegisterParticleProvidersEvent event){
-        MCPaintball.LOGGER.info("Particle Reg");
         event.registerSpriteSet(MCPaintballParticles.RED_SMOKE.get(), CampfireSmokeParticle.CosyProvider::new);
         event.registerSpriteSet(MCPaintballParticles.GREEN_SMOKE.get(), CampfireSmokeParticle.CosyProvider::new);
         event.registerSpriteSet(MCPaintballParticles.BLUE_SMOKE.get(), CampfireSmokeParticle.CosyProvider::new);

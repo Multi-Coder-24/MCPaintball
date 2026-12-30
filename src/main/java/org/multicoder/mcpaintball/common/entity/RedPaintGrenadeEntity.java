@@ -2,6 +2,7 @@ package org.multicoder.mcpaintball.common.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
@@ -11,9 +12,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.NonNull;
-import org.multicoder.mcpaintball.common.core.MCPaintballEntities;
-import org.multicoder.mcpaintball.common.core.MCPaintballItems;
-import org.multicoder.mcpaintball.common.core.MCPaintballParticles;
+import org.multicoder.mcpaintball.common.core.*;
+import org.multicoder.mcpaintball.common.event.MCPaintballGameEvents;
 
 public class RedPaintGrenadeEntity extends ThrowableItemProjectile
 {
@@ -40,6 +40,17 @@ public class RedPaintGrenadeEntity extends ThrowableItemProjectile
             BlockPos.betweenClosed(particleBox).forEach(position -> {
                 ServerLevel serverLevel = (ServerLevel) level();
                 serverLevel.sendParticles(MCPaintballParticles.RED_SMOKE.get(),position.getX(),position.getY(),position.getZ(),2,0,0,0,0.01);
+            });
+            ServerLevel serverLevel = (ServerLevel) level();
+            serverLevel.getEntities(null,particleBox).forEach(entity -> {
+                if(entity instanceof ServerPlayer player){
+                    int Team = player.getData(MCPaintballAttachments.TEAM.get());
+                    if(Team != 1 && Team != 0){
+                        MCPaintballGameEvents.INSTANCE.IncrementRed();
+                        ServerPlayer owner = (ServerPlayer) getOwner();
+                        owner.playSound(MCPaintballSounds.HIT.get(),1f,1f);
+                    }
+                }
             });
         }
         this.discard();

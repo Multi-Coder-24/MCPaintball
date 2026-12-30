@@ -17,6 +17,7 @@
   "item.mcpaintball.armor.blue_leggings": "Blue Team Leggings",
   "item.mcpaintball.armor.blue_chestplate": "Blue Team Chestplate",
   "item.mcpaintball.armor.blue_helmet": "Blue Team Helmet",
+  "item.mcpaintball.paintball": "Temporary Paintball Item",
 
   "Comment_2": "Entities",
   "entity.mcpaintball.red_paint_grenade": "Red Paint Grenade",
@@ -34,6 +35,7 @@
   "text.mcpaintball.stop": "stop",
   "text.mcpaintball.team": "team",
   "text.mcpaintball.kit": "kit",
+  "text.mcpaintball.winner": "winner",
 
   "Comment_4": "Command Responses",
   "command.mcpaintball.team_set": "You are now on %s team",
@@ -46,6 +48,7 @@
   "command.mcpaintball.game_stop_error": "Cannot stop the game with a round being played!",
   "command.mcpaintball.game_start_error": "Cannot start a new game with a round being played!",
   "command.mcpaintball.match_stop_error": "Cannot stop a round when there is no game running!",
-  "command.mcpaintball.match_start_error": "Cannot start a round when there is no game running!"
+  "command.mcpaintball.match_start_error": "Cannot start a round when there is no game running!",
+  "command.mcpaintball.match_winner": "The Winning Team Is %s, Congratulations"
 
 }

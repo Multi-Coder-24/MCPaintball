@@ -1,6 +1,7 @@
 package org.multicoder.mcpaintball.common.entity;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
@@ -8,8 +9,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jspecify.annotations.NonNull;
+import org.multicoder.mcpaintball.common.core.MCPaintballAttachments;
 import org.multicoder.mcpaintball.common.core.MCPaintballEntities;
 import org.multicoder.mcpaintball.common.core.MCPaintballItems;
+import org.multicoder.mcpaintball.common.core.MCPaintballSounds;
+import org.multicoder.mcpaintball.common.event.MCPaintballGameEvents;
+
+import java.util.Objects;
 
 public class RedPaintballEntity extends AbstractArrow {
     public RedPaintballEntity(EntityType<? extends AbstractArrow> type, Level level) {
@@ -27,10 +33,14 @@ public class RedPaintballEntity extends AbstractArrow {
 
 
     @Override
-    @SuppressWarnings("all")
     protected void onHitEntity(@NonNull EntityHitResult hitResult) {
         if(hitResult.getEntity() instanceof ServerPlayer player){
-            // TODO Add Hit Logic
+            ServerPlayer own = Objects.requireNonNull((ServerPlayer) getOwner());
+            int Team = player.getData(MCPaintballAttachments.TEAM.get());
+            if(Team != 3 && Team != 0){
+                MCPaintballGameEvents.INSTANCE.IncrementRed();
+                own.playSound(MCPaintballSounds.HIT.get(),1f,1f);
+            }
         }
         this.discard();
     }
@@ -41,5 +51,10 @@ public class RedPaintballEntity extends AbstractArrow {
         if(this.inGroundTime >= 60){
             this.discard();
         }
+    }
+
+    @Override
+    protected @NonNull SoundEvent getDefaultHitGroundSoundEvent() {
+        return MCPaintballSounds.SPLAT.get();
     }
 }

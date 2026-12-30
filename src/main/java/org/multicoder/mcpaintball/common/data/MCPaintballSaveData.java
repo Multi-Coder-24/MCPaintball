@@ -6,6 +6,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import org.multicoder.mcpaintball.MCPaintball;
+import org.multicoder.mcpaintball.common.event.MCPaintballGameEvents;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class MCPaintballSaveData extends SavedData {
     public int RedPoints = 0;
@@ -42,36 +47,67 @@ public class MCPaintballSaveData extends SavedData {
     }
 
     public boolean StartMatch(){
-        if(!GameStarted){
-            MatchStarted = true;
-            setDirty(true);
+        if(this.GameStarted){
+            this.MatchStarted = true;
+            this.setDirty(true);
+            MCPaintballGameEvents.INSTANCE = this;
             return true;
         }
         return false;
     }
     public boolean StopMatch(){
-        if(!GameStarted){
-            MatchStarted = false;
-            setDirty(true);
+        if(this.GameStarted){
+            this.MatchStarted = false;
+            this.setDirty(true);
+            MCPaintballGameEvents.INSTANCE = this;
             return true;
         }
         return false;
     }
     public boolean StartGame(){
-        if(MatchStarted){
-            GameStarted = true;
-            setDirty(true);
+        if(!this.MatchStarted){
+            this.GameStarted = true;
+            this.setDirty(true);
+            MCPaintballGameEvents.INSTANCE = this;
             return true;
         }
         return false;
     }
     public boolean StopGame(){
-        if(MatchStarted){
-            GameStarted = false;
-            setDirty(true);
+        if(!this.MatchStarted){
+            this.GameStarted = false;
+            this.RedPoints = 0;
+            this.GreenPoints = 0;
+            this.BluePoints = 0;
+            this.setDirty(true);
+            MCPaintballGameEvents.INSTANCE = this;
             return true;
         }
         return false;
+    }
+
+    public void IncrementRed(){
+        this.RedPoints += 1;
+        this.setDirty(true);
+        MCPaintballGameEvents.INSTANCE = this;
+    }
+    public void IncrementGreen(){
+        this.GreenPoints += 1;
+        this.setDirty(true);
+        MCPaintballGameEvents.INSTANCE = this;
+    }
+    public void IncrementBlue(){
+        this.BluePoints += 1;
+        this.setDirty(true);
+        MCPaintballGameEvents.INSTANCE = this;
+    }
+
+    public int WinningTeam(){
+        List<Integer> Points = new ArrayList<>();
+        Points.add(RedPoints);
+        Points.add(GreenPoints);
+        Points.add(BluePoints);
+        return Points.indexOf(Points.stream().max(Comparator.naturalOrder()).get());
     }
 
 }

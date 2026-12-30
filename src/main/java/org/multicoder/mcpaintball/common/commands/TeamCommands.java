@@ -7,23 +7,63 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.server.command.EnumArgument;
 import org.multicoder.mcpaintball.common.core.MCPaintballAttachments;
+import org.multicoder.mcpaintball.common.core.MCPaintballItems;
 import org.multicoder.mcpaintball.common.util.PaintballTeam;
 
 public class TeamCommands {
     public static void Register(CommandDispatcher<CommandSourceStack> dispatcher){
         dispatcher.register(Commands.literal(Component.translatable("text.mcpaintball.prefix").getString()).then(Commands.literal(Component.translatable("text.mcpaintball.team").getString()).executes(TeamCommands::CheckTeam).then(Commands.argument("team", EnumArgument.enumArgument(PaintballTeam.class)).executes(TeamCommands::SetTeam)))).createBuilder().build();
+        dispatcher.register(Commands.literal(Component.translatable("text.mcpaintball.prefix").getString()).then(Commands.literal(Component.translatable("text.mcpaintball.kit").getString()).executes(TeamCommands::Kit))).createBuilder().build();
     }
 
-    @SuppressWarnings("all")
+    private static int Kit(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        int Team = player.getData(MCPaintballAttachments.TEAM.get());
+        switch(Team){
+            case 1: {
+                player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_PISTOL.asItem()));
+                player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_RIFLE.asItem()));
+                player.addItem(new ItemStack(MCPaintballItems.RED_PAINT_GRENADE.asItem(),16));
+                player.addItem(MCPaintballItems.RED_BOOTS.toStack());
+                player.addItem(MCPaintballItems.RED_LEGGINGS.toStack());
+                player.addItem(MCPaintballItems.RED_CHESTPLATE.toStack());
+                player.addItem(MCPaintballItems.RED_HELMET.toStack());
+                return 0;
+            }
+            case 2:{
+                player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_PISTOL.asItem()));
+                player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_RIFLE.asItem()));
+                player.addItem(new ItemStack(MCPaintballItems.GREEN_PAINT_GRENADE.asItem(),16));
+                player.addItem(MCPaintballItems.GREEN_BOOTS.toStack());
+                player.addItem(MCPaintballItems.GREEN_LEGGINGS.toStack());
+                player.addItem(MCPaintballItems.GREEN_CHESTPLATE.toStack());
+                player.addItem(MCPaintballItems.GREEN_HELMET.toStack());
+                return 0;
+            }
+            case 3:{
+                player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_PISTOL.asItem()));
+                player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_RIFLE.asItem()));
+                player.addItem(new ItemStack(MCPaintballItems.BLUE_PAINT_GRENADE.asItem(),16));
+                player.addItem(MCPaintballItems.BLUE_BOOTS.toStack());
+                player.addItem(MCPaintballItems.BLUE_LEGGINGS.toStack());
+                player.addItem(MCPaintballItems.BLUE_CHESTPLATE.toStack());
+                player.addItem(MCPaintballItems.BLUE_HELMET.toStack());
+                return 0;
+            }
+        }
+        return 1;
+    }
+
     private static int CheckTeam(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer serverPlayer = context.getSource().getPlayerOrException();
         int TeamValue = serverPlayer.getData(MCPaintballAttachments.TEAM.get());
         TeamValue--;
         if(TeamValue == -1){
             serverPlayer.sendSystemMessage(Component.translatable("command.mcpaintball.team_none"));
-            return 0;
+            return 1;
         }
         else {
             PaintballTeam team = PaintballTeam.values()[TeamValue];

@@ -4,10 +4,7 @@ import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import org.multicoder.mcpaintball.common.core.MCPaintballAttachments;
-import org.multicoder.mcpaintball.common.core.MCPaintballEntities;
-import org.multicoder.mcpaintball.common.core.MCPaintballItems;
-import org.multicoder.mcpaintball.common.core.MCPaintballParticles;
+import org.multicoder.mcpaintball.common.core.*;
 import org.slf4j.Logger;
 
 @Mod(MCPaintball.MODID)
@@ -20,6 +17,7 @@ public class MCPaintball {
         MCPaintballEntities.ENTITIES.register(eventBus);
         MCPaintballAttachments.ATTACHMENTS.register(eventBus);
         MCPaintballParticles.PARTICLES.register(eventBus);
+        MCPaintballSounds.SOUNDS.register(eventBus);
         LOGGER.debug("MCPaintball Initialised");
     }
 }

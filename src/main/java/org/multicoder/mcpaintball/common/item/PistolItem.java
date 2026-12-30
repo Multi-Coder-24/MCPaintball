@@ -1,5 +1,6 @@
 package org.multicoder.mcpaintball.common.item;
 
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -8,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.NonNull;
 import org.multicoder.mcpaintball.common.core.MCPaintballAttachments;
+import org.multicoder.mcpaintball.common.core.MCPaintballSounds;
 import org.multicoder.mcpaintball.common.entity.BluePaintballEntity;
 import org.multicoder.mcpaintball.common.entity.GreenPaintballEntity;
 import org.multicoder.mcpaintball.common.entity.RedPaintballEntity;
@@ -22,7 +24,7 @@ public class PistolItem extends Item {
     @Override
     public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
         if(!level.isClientSide()){
-            if(MCPaintballGameEvents.INSTANCE.GameStarted){
+            if(MCPaintballGameEvents.INSTANCE.GameStarted && MCPaintballGameEvents.INSTANCE.MatchStarted){
                 if(player.getData(MCPaintballAttachments.TEAM.get()) > 0){
                     ItemStack held = player.getItemInHand(hand);
                     switch (player.getData(MCPaintballAttachments.TEAM.get())){
@@ -31,6 +33,7 @@ public class PistolItem extends Item {
                             paintball.shootFromRotation(player,player.getXRot(),player.getYRot(),0f,3f,0.5f);
                             level.addFreshEntity(paintball);
                             player.getCooldowns().addCooldown(held,40);
+                            level.playSound(null,player.blockPosition(), MCPaintballSounds.SHOT.get(), SoundSource.PLAYERS);
                             return InteractionResult.CONSUME;
                         }
                         case 2: {
@@ -38,6 +41,7 @@ public class PistolItem extends Item {
                             paintball.shootFromRotation(player,player.getXRot(),player.getYRot(),0f,3f,0.5f);
                             level.addFreshEntity(paintball);
                             player.getCooldowns().addCooldown(held,40);
+                            level.playSound(null,player.blockPosition(), MCPaintballSounds.SHOT.get(), SoundSource.PLAYERS);
                             return InteractionResult.CONSUME;
                         }
                         case 3: {
@@ -45,6 +49,7 @@ public class PistolItem extends Item {
                             paintball.shootFromRotation(player,player.getXRot(),player.getYRot(),0f,3f,0.5f);
                             level.addFreshEntity(paintball);
                             player.getCooldowns().addCooldown(held,40);
+                            level.playSound(null,player.blockPosition(), MCPaintballSounds.SHOT.get(), SoundSource.PLAYERS);
                             return InteractionResult.CONSUME;
                         }
                     }
