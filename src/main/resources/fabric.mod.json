@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "mcpaintball",
+	"version": "${version}",
+	"name": "MCPaintball",
+	"description": "Minecraft paintball mod adds a vanilla way to paintball and have fun with friends.",
+	"authors": [
+		"Multicoder"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/project/mc-paintball",
+		"sources": "https://github.com/Multi-Coder-24/MCPaintball",
+		"issues": "https://github.com/Multi-Coder-24/MCPaintball/issues"
+	},
+	"license": "MIT",
+	"icon": "icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"org.multicoder.mcpaintball.common.MCPaintball"
+		],
+		"client": [
+			"org.multicoder.mcpaintball.client.MCPaintballClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
