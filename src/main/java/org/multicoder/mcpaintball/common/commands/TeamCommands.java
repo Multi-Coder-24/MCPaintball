@@ -1,7 +1,6 @@
 package org.multicoder.mcpaintball.common.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
@@ -77,11 +76,14 @@ public class TeamCommands {
 
     private static int SetTeam(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer serverPlayer = context.getSource().getPlayerOrException();
-        PaintballTeam team = PaintballTeam.valueOf(MessageArgument.getMessage(context,"team").getString().toUpperCase());
-        int TeamValue = team.ordinal() + 1;
-        serverPlayer.setAttached(MCPaintballAttachments.TEAM,TeamValue);
-        serverPlayer.sendSystemMessage(Component.translatable("command.mcpaintball.team_set",team.name()));
-        return 0;
+        try{
+            PaintballTeam team = PaintballTeam.valueOf(MessageArgument.getMessage(context,"team").getString().toUpperCase());
+            int TeamValue = team.ordinal() + 1;
+            serverPlayer.setAttached(MCPaintballAttachments.TEAM,TeamValue);
+            serverPlayer.sendSystemMessage(Component.translatable("command.mcpaintball.team_set",team.name()));
+            return 0;
+        }
+        catch(Exception e){return -1;}
     }
 
 }
