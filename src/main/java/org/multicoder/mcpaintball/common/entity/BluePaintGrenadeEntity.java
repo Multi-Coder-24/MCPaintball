@@ -1,0 +1,59 @@
+package org.multicoder.mcpaintball.common.entity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.NonNull;
+import org.multicoder.mcpaintball.common.core.*;
+import org.multicoder.mcpaintball.common.event.MCPaintballGameEvents;
+
+public class BluePaintGrenadeEntity extends ThrowableItemProjectile
+{
+
+    public BluePaintGrenadeEntity(LivingEntity owner, Level level, ItemStack itemStack) {
+        super(MCPaintballEntities.BLUE_PAINT_GRENADE.get(), owner, level, itemStack);
+    }
+
+    public BluePaintGrenadeEntity(EntityType<? extends ThrowableItemProjectile> type, Level level) {
+        super(type, level);
+    }
+
+    @Override
+    protected @NonNull Item getDefaultItem() {
+        return MCPaintballItems.BLUE_PAINT_GRENADE.asItem();
+    }
+
+    @Override
+    @SuppressWarnings("all")
+    protected void onHitBlock(@NonNull BlockHitResult hitResult) {
+        if(!level().isClientSide()){
+            BlockPos hitPos = hitResult.getBlockPos();
+            AABB particleBox = AABB.encapsulatingFullBlocks(hitPos.offset(-5,0,-5), hitPos.offset(5,2,5));
+            BlockPos.betweenClosed(particleBox).forEach(position -> {
+                ServerLevel serverLevel = (ServerLevel) level();
+                serverLevel.sendParticles(MCPaintballParticles.BLUE_SMOKE.get(),position.getX(),position.getY(),position.getZ(),2,0,0,0,0.01);
+            });
+            ServerLevel serverLevel = (ServerLevel) level();
+            serverLevel.getEntities(null,particleBox).forEach(entity -> {
+                if(entity instanceof ServerPlayer player){
+                    int Team = player.getData(MCPaintballAttachments.TEAM.get());
+                    if(Team != 3 && Team != 0){
+                        MCPaintballGameEvents.INSTANCE.IncrementBlue();
+                        ServerPlayer owner = (ServerPlayer) getOwner();
+                        owner.playSound(MCPaintballSounds.HIT.get(),1f,1f);
+                    }
+                }
+            });
+        }
+        this.discard();
+        super.onHitBlock(hitResult);
+    }
+}
