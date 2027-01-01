@@ -76,11 +76,15 @@ public class TeamCommands {
 
     private static int SetTeam(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer serverPlayer = context.getSource().getPlayerOrException();
-        PaintballTeam team = PaintballTeam.valueOf(StringArgumentType.getString(context,"team").toUpperCase());
-        int TeamValue = team.ordinal() + 1;
-        serverPlayer.setAttached(MCPaintballAttachments.TEAM,TeamValue);
-        serverPlayer.sendSystemMessage(Component.translatable("command.mcpaintball.team_set",team.name()));
-        return 0;
+        try{
+            PaintballTeam team = PaintballTeam.valueOf(StringArgumentType.getString(context,"team").toUpperCase());
+            int TeamValue = team.ordinal() + 1;
+            serverPlayer.setAttached(MCPaintballAttachments.TEAM,TeamValue);
+            serverPlayer.sendSystemMessage(Component.translatable("command.mcpaintball.team_set",team.name()));
+            return 0;
+        } catch (java.lang.Exception e) {
+            return -1;
+        }
     }
 
 }
