@@ -32,7 +32,7 @@ public class PistolItem extends Item {
                             RedPaintballEntity paintball = new RedPaintballEntity(player,level);
                             paintball.shootFromRotation(player,player.getXRot(),player.getYRot(),0f,3f,0.5f);
                             level.addFreshEntity(paintball);
-                            player.getCooldowns().addCooldown(held,40);
+                            player.getCooldowns().addCooldown(held,20);
                             level.playSound(null,player.blockPosition(), MCPaintballSounds.SHOT.get(), SoundSource.PLAYERS);
                             return InteractionResult.CONSUME;
                         }
@@ -40,7 +40,7 @@ public class PistolItem extends Item {
                             GreenPaintballEntity paintball = new GreenPaintballEntity(player,level);
                             paintball.shootFromRotation(player,player.getXRot(),player.getYRot(),0f,3f,0.5f);
                             level.addFreshEntity(paintball);
-                            player.getCooldowns().addCooldown(held,40);
+                            player.getCooldowns().addCooldown(held,20);
                             level.playSound(null,player.blockPosition(), MCPaintballSounds.SHOT.get(), SoundSource.PLAYERS);
                             return InteractionResult.CONSUME;
                         }
@@ -48,7 +48,7 @@ public class PistolItem extends Item {
                             BluePaintballEntity paintball = new BluePaintballEntity(player,level);
                             paintball.shootFromRotation(player,player.getXRot(),player.getYRot(),0f,3f,0.5f);
                             level.addFreshEntity(paintball);
-                            player.getCooldowns().addCooldown(held,40);
+                            player.getCooldowns().addCooldown(held,20);
                             level.playSound(null,player.blockPosition(), MCPaintballSounds.SHOT.get(), SoundSource.PLAYERS);
                             return InteractionResult.CONSUME;
                         }

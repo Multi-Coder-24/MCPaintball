@@ -4,14 +4,15 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jspecify.annotations.NonNull;
 import org.multicoder.mcpaintball.common.core.MCPaintballAttachments;
 import org.multicoder.mcpaintball.common.core.MCPaintballEntities;
-import org.multicoder.mcpaintball.common.core.MCPaintballItems;
 import org.multicoder.mcpaintball.common.core.MCPaintballSounds;
 import org.multicoder.mcpaintball.common.event.MCPaintballGameEvents;
 
@@ -23,12 +24,12 @@ public class GreenPaintballEntity extends AbstractArrow {
     }
 
     public GreenPaintballEntity(LivingEntity mob, Level level) {
-        super(MCPaintballEntities.GREEN_PAINTBALL.get(), mob, level, MCPaintballItems.PAINTBALL.toStack(), null);
+        super(MCPaintballEntities.GREEN_PAINTBALL.get(), mob, level, new ItemStack(Items.ARROW), null);
     }
 
     @Override
     protected @NonNull ItemStack getDefaultPickupItem() {
-        return MCPaintballItems.PAINTBALL.toStack();
+        return new ItemStack(Items.ARROW);
     }
 
     @Override
@@ -50,6 +51,9 @@ public class GreenPaintballEntity extends AbstractArrow {
             this.discard();
         }
     }
+
+    @Override
+    public void playerTouch(@NonNull Player player) {}
 
     @Override
     protected @NonNull SoundEvent getDefaultHitGroundSoundEvent() {

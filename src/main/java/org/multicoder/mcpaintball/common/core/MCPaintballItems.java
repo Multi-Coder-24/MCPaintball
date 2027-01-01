@@ -11,14 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-@SuppressWarnings("unused")
 public class MCPaintballItems {
     public static final List<DeferredItem<?>> ITEMS_LIST = new ArrayList<>();
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MCPaintball.MODID);
 
     public static final DeferredItem<?> PAINTBALL_PISTOL = RegisterItem("paintball_pistol", PistolItem::new);
     public static final DeferredItem<?> PAINTBALL_RIFLE = RegisterItem("paintball_rifle",RifleItem::new);
-    public static final DeferredItem<?> PAINTBALL = RegisterItem("paintball", PaintballItem::new);
     public static final DeferredItem<?> RED_PAINT_GRENADE = RegisterItem("red_paint_grenade", RedPaintGrenadeItem::new);
     public static final DeferredItem<?> GREEN_PAINT_GRENADE = RegisterItem("green_paint_grenade", GreenPaintGrenadeItem::new);
     public static final DeferredItem<?> BLUE_PAINT_GRENADE = RegisterItem("blue_paint_grenade", BluePaintGrenadeItem::new);
