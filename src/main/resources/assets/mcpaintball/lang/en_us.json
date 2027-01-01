@@ -48,6 +48,10 @@
   "command.mcpaintball.game_start_error": "Cannot start a new game with a round being played!",
   "command.mcpaintball.match_stop_error": "Cannot stop a round when there is no game running!",
   "command.mcpaintball.match_start_error": "Cannot start a round when there is no game running!",
-  "command.mcpaintball.match_winner": "The Winning Team Is %s, Congratulations"
+  "command.mcpaintball.match_winner": "The Winning Team Is %s, Congratulations",
 
+  "Comment_5": "Overlay Translations",
+  "overlay.mcpaintball.red_points": "Red Points: %s",
+  "overlay.mcpaintball.green_points": "Green Points: %s",
+  "overlay.mcpaintball.blue_points": "Blue Points: %s"
 }
