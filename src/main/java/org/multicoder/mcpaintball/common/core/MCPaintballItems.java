@@ -22,7 +22,6 @@ public class MCPaintballItems {
     public static final Item RED_PAINT_GRENADE = Register("red_paint_grenade", RedPaintGrenadeItem::new,new Item.Properties().stacksTo(1));
     public static final Item GREEN_PAINT_GRENADE = Register("green_paint_grenade", GreenPaintGrenadeItem::new,new Item.Properties().stacksTo(1));
     public static final Item BLUE_PAINT_GRENADE = Register("blue_paint_grenade", BluePaintGrenadeItem::new,new Item.Properties().stacksTo(1));
-    public static final Item PAINTBALL = Register("paintball", PaintballItem::new,new Item.Properties().stacksTo(1));
 
     public static final Item RED_BOOTS = Register("armor/red_boots", Item::new,new Item.Properties().humanoidArmor(MCPaintballArmorMaterials.RED, ArmorType.BOOTS));
     public static final Item RED_LEGGINGS = Register("armor/red_leggings", Item::new,new Item.Properties().humanoidArmor(MCPaintballArmorMaterials.RED, ArmorType.LEGGINGS));
