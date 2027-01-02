@@ -1,28 +1,31 @@
 package org.multicoder.mcpaintball.client;
 
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import org.multicoder.mcpaintball.MCPaintball;
-import org.multicoder.mcpaintball.client.entity_renderers.BluePaintballEntityRender;
-import org.multicoder.mcpaintball.client.entity_renderers.GreenPaintballEntityRender;
-import org.multicoder.mcpaintball.client.entity_renderers.RedPaintballEntityRender;
-import org.multicoder.mcpaintball.common.entity.*;
+import org.multicoder.mcpaintball.client.overlay.PaintballDataOverlay;
+import org.multicoder.mcpaintball.common.network.SaveDataS2CPacket;
 
+@EventBusSubscriber(modid = MCPaintball.MODID,value = Dist.CLIENT)
 public class MCPaintballClient {
+    public static int RedCache= 0;
+    public static int GreenCache= 0;
+    public static int BlueCache= 0;
+    public static boolean GameRunCache= false;
+    public static boolean MatchRunCache= false;
 
-    public static final EntityRendererProvider<RedPaintGrenadeEntity> RED_PAINT_GRENADE_ENTITY_RENDERER = Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, Identifier.fromNamespaceAndPath(MCPaintball.MODID,"red_paint_grenade"),ThrownItemRenderer::new);
-    public static final EntityRendererProvider<GreenPaintGrenadeEntity> GREEN_PAINT_GRENADE_ENTITY_RENDERER = Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, Identifier.fromNamespaceAndPath(MCPaintball.MODID,"green_paint_grenade"),ThrownItemRenderer::new);
-    public static final EntityRendererProvider<BluePaintGrenadeEntity> BLUE_PAINT_GRENADE_ENTITY_RENDERER = Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, Identifier.fromNamespaceAndPath(MCPaintball.MODID,"blue_paint_grenade"),ThrownItemRenderer::new);
-    public static final EntityRendererProvider<RedPaintballEntity> RED_PAINTBALL_RENDERER = Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, Identifier.fromNamespaceAndPath(MCPaintball.MODID,"red_paintball"), RedPaintballEntityRender::new);
-    public static final EntityRendererProvider<GreenPaintballEntity> GREEN_PAINTBALL_RENDERER = Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, Identifier.fromNamespaceAndPath(MCPaintball.MODID,"green_paintball"), GreenPaintballEntityRender::new);
-    public static final EntityRendererProvider<BluePaintballEntity> BLUE_PAINTBALL_RENDERER = Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, Identifier.fromNamespaceAndPath(MCPaintball.MODID,"blue_paintball"), BluePaintballEntityRender::new);
+    @SubscribeEvent
+    public static void RegisterPayloadHandlers(RegisterClientPayloadHandlersEvent event){
+        event.register(SaveDataS2CPacket.TYPE,SaveDataS2CPacket::Handle);
+    }
 
-
+    @SubscribeEvent
+    public static void RegisterOverlay(RegisterHudLayersEvent event){
+        event.registerBelow(VanillaHudLayers.CHAT,Identifier.fromNamespaceAndPath(MCPaintball.MODID,"data"),new PaintballDataOverlay());
+    }
 }
