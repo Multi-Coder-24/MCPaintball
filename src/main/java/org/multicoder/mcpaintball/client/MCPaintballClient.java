@@ -31,6 +31,7 @@ public class MCPaintballClient implements ClientModInitializer {
         EntityRenderers.register(MCPaintballEntities.RED_PAINT_GRENADE, ThrownItemRenderer::new);
         EntityRenderers.register(MCPaintballEntities.GREEN_PAINT_GRENADE, ThrownItemRenderer::new);
         EntityRenderers.register(MCPaintballEntities.BLUE_PAINT_GRENADE, ThrownItemRenderer::new);
+        EntityRenderers.register(MCPaintballEntities.SMOKE_GRENADE, ThrownItemRenderer::new);
         EntityRenderers.register(MCPaintballEntities.RED_PAINTBALL, RedPaintballEntityRender::new);
         EntityRenderers.register(MCPaintballEntities.GREEN_PAINTBALL, GreenPaintballEntityRender::new);
         EntityRenderers.register(MCPaintballEntities.BLUE_PAINTBALL, BluePaintballEntityRender::new);

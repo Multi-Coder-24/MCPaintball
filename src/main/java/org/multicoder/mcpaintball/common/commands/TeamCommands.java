@@ -28,6 +28,7 @@ public class TeamCommands {
             case 1: {
                 player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_PISTOL.asItem()));
                 player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_RIFLE.asItem()));
+                player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_BURST_RIFLE.asItem()));
                 player.addItem(new ItemStack(MCPaintballItems.RED_PAINT_GRENADE.asItem(),16));
                 player.addItem(new ItemStack(MCPaintballItems.RED_BOOTS));
                 player.addItem(new ItemStack(MCPaintballItems.RED_LEGGINGS));
@@ -38,6 +39,7 @@ public class TeamCommands {
             case 2:{
                 player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_PISTOL.asItem()));
                 player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_RIFLE.asItem()));
+                player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_BURST_RIFLE.asItem()));
                 player.addItem(new ItemStack(MCPaintballItems.GREEN_PAINT_GRENADE.asItem(),16));
                 player.addItem(new ItemStack(MCPaintballItems.GREEN_BOOTS));
                 player.addItem(new ItemStack(MCPaintballItems.GREEN_LEGGINGS));
@@ -48,6 +50,7 @@ public class TeamCommands {
             case 3:{
                 player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_PISTOL.asItem()));
                 player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_RIFLE.asItem()));
+                player.addItem(new ItemStack(MCPaintballItems.PAINTBALL_BURST_RIFLE.asItem()));
                 player.addItem(new ItemStack(MCPaintballItems.BLUE_PAINT_GRENADE.asItem(),16));
                 player.addItem(new ItemStack(MCPaintballItems.BLUE_BOOTS));
                 player.addItem(new ItemStack(MCPaintballItems.BLUE_LEGGINGS));

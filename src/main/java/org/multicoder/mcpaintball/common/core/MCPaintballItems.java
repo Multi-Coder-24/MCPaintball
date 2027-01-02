@@ -18,10 +18,13 @@ public class MCPaintballItems {
     public static List<Item> ITEMS = new ArrayList<>();
     public static final Item PAINTBALL_PISTOL = Register("paintball_pistol", PistolItem::new,new Item.Properties().stacksTo(1));
     public static final Item PAINTBALL_RIFLE = Register("paintball_rifle",RifleItem::new,new Item.Properties().stacksTo(1));
+    public static final Item PAINTBALL_BURST_RIFLE = Register("paintball_burst_rifle",BurstRifleItem::new,new Item.Properties().stacksTo(1));
 
     public static final Item RED_PAINT_GRENADE = Register("red_paint_grenade", RedPaintGrenadeItem::new,new Item.Properties().stacksTo(1));
     public static final Item GREEN_PAINT_GRENADE = Register("green_paint_grenade", GreenPaintGrenadeItem::new,new Item.Properties().stacksTo(1));
     public static final Item BLUE_PAINT_GRENADE = Register("blue_paint_grenade", BluePaintGrenadeItem::new,new Item.Properties().stacksTo(1));
+
+    public static final Item SMOKE_GRENADE = Register("smoke_grenade", SmokeGrenadeItem::new,new Item.Properties().stacksTo(1));
 
     public static final Item RED_BOOTS = Register("armor/red_boots", Item::new,new Item.Properties().humanoidArmor(MCPaintballArmorMaterials.RED, ArmorType.BOOTS));
     public static final Item RED_LEGGINGS = Register("armor/red_leggings", Item::new,new Item.Properties().humanoidArmor(MCPaintballArmorMaterials.RED, ArmorType.LEGGINGS));
